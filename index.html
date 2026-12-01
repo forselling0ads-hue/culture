@@ -8,37 +8,37 @@
   <style>
     *{box-sizing:border-box}
     body{font-family:Tajawal,Arial,sans-serif;background:#eef2f7;margin:0;color:#1f2a3d;-webkit-tap-highlight-color:transparent}
-    .bar{background:linear-gradient(135deg,#16294d,#1F3864 45%,#2E75B6);color:#fff;padding:26px 20px 30px;text-align:center;position:relative}
-    .logo{font-size:34px}
-    .bar h1{font-size:22px;margin:4px 0 0;font-weight:800;letter-spacing:.3px}
-    .bar p{margin:6px 0 0;font-size:13px;opacity:.85}
-    .wrap{max-width:520px;margin:-16px auto 40px;padding:0 14px}
+    .bar{background:linear-gradient(135deg,#16294d,#1F3864 45%,#2E75B6);color:#fff;padding:24px 20px 30px;text-align:center;position:relative}
+    .logo{font-size:32px}
+    .bar h1{font-size:21px;margin:3px 0 0;font-weight:800;letter-spacing:.3px}
+    .bar p{margin:5px 0 0;font-size:13px;opacity:.88}
+    .wrap{max-width:540px;margin:-16px auto 40px;padding:0 14px}
     .card{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 8px 28px rgba(31,56,100,.12)}
     .fld{margin-bottom:14px}
     label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:#1F3864}
     input,select,textarea{width:100%;padding:13px 12px;border:1.5px solid #d0d7e2;border-radius:10px;font-size:16px;font-family:inherit;background:#fbfcfe;transition:border .15s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#2E75B6;background:#fff;box-shadow:0 0 0 3px rgba(46,117,182,.15)}
     input[readonly]{background:#eef3fa;color:#1F3864;font-weight:700}
-    button,.mbtn{width:100%;padding:16px;background:linear-gradient(135deg,#1F3864,#2E75B6);color:#fff;border:0;border-radius:12px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px;box-shadow:0 4px 14px rgba(46,117,182,.35);text-align:center;text-decoration:none;display:block}
+    button,.mbtn{width:100%;padding:15px;background:linear-gradient(135deg,#1F3864,#2E75B6);color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px;box-shadow:0 4px 14px rgba(46,117,182,.35);text-align:center;text-decoration:none;display:block}
     button:disabled{opacity:.6;cursor:not-allowed}
     #msg{margin-top:14px;font-weight:700;font-size:15px;text-align:center;color:#117a37;min-height:20px}
     .err{background:#fdecea;color:#C00000;padding:14px;border-radius:10px;font-weight:700;text-align:center}
     .grp{background:#f4f8fc;border:1px solid #e2eaf3;border-radius:12px;padding:12px 12px 2px;margin-bottom:14px}
     .grp .t{font-size:13px;font-weight:800;color:#2E75B6;margin-bottom:8px}
-    .menu a{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #e2eaf3;border-radius:14px;padding:18px 16px;margin-bottom:12px;text-decoration:none;color:#1f2a3d;box-shadow:0 3px 10px rgba(31,56,100,.06);cursor:pointer}
+    .menu a{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #e2eaf3;border-radius:14px;padding:16px 14px;margin-bottom:12px;text-decoration:none;color:#1f2a3d;box-shadow:0 3px 10px rgba(31,56,100,.06);cursor:pointer}
     .menu a:active{transform:scale(.98)}
-    .mi{font-size:26px;background:#eef3fa;border-radius:12px;padding:8px 10px}
-    .mt{font-size:17px;font-weight:800;color:#1F3864}
+    .mi{font-size:24px;background:#eef3fa;border-radius:12px;padding:8px 10px}
+    .mt{font-size:16px;font-weight:800;color:#1F3864}
     .md{font-size:12px;color:#6b7a90;margin-top:2px}
     .back{display:inline-block;margin:0 0 12px;color:#2E75B6;font-weight:700;text-decoration:none;font-size:14px;cursor:pointer}
     .badge{display:inline-block;background:#eef3fa;color:#1F3864;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;margin-bottom:12px}
     .rvnote{background:#fff7e6;border:1.5px solid #f0c36d;color:#8a5a00;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
     .rvbox{background:#fff7e6;border:1.5px solid #f0c36d;border-radius:14px;padding:12px;margin-bottom:14px}
     .rvh{font-weight:800;color:#8a5a00;font-size:15px;margin-bottom:8px}
-    .rvi{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #ecd9a8;border-radius:10px;padding:10px 12px;margin-bottom:8px;text-decoration:none;color:#1f2a3d;cursor:pointer}
+    .rvi{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #ecd9a8;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
     .rvn{font-size:12px;color:#8a5a00;margin-top:2px}
     .rvgo{background:#1F3864;color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap}
-    .logout-btn{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .logout-btn{position:absolute;top:16px;left:16px;width:auto;padding:6px 12px;margin:0;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:none}
     .loading{text-align:center;padding:40px 10px;color:#1F3864;font-size:16px;font-weight:700}
   </style>
 </head>
@@ -49,18 +49,24 @@
     <h1>القسم الثقافي</h1>
     <p id="appSubTitle">نظام التعبئة والإحصاء</p>
   </div>
-  
+
   <div class="wrap">
     <div class="card" id="mainContainer">
-      <div class="loading">جارٍ فحص النظام...</div>
+      <div class="loading">جارٍ تحميل النظام...</div>
     </div>
   </div>
 
   <script>
-    // رابط خادم Apps Script الآمن
     var API_URL = "https://script.google.com/macros/s/AKfycbwMxcuv_1qb9rUX2Ig2bmLzV6m2lv7i45EfinxP6YrirYeTqn3AjmH54KpFGbPFeQ6N/exec";
 
-    var APP_STATE = { token: "", worker: "", section: "", centers: [], circles: [], returned: {daily:[], acts:[]} };
+    var APP_STATE = {
+      token: "",
+      worker: "",
+      section: "",
+      centers: [],
+      circles: [],
+      returned: {daily:[], acts:[]}
+    };
 
     function apiCall(payload) {
       return fetch(API_URL, {
@@ -98,7 +104,7 @@
             renderLoginScreen("");
           }
         })
-        .catch(function(err) {
+        .catch(function() {
           renderLoginScreen("تعذر الاتصال بالخادم، يرجى التحقق من الإنترنت والمحاولة مجدداً.");
         });
     }
@@ -109,13 +115,13 @@
       var h = "<div style='text-align:center'>" +
         "<h3 style='margin:0 0 8px;color:#1F3864'>أهلاً بك في نظام الإحصاء</h3>" +
         "<p style='font-size:13px;color:#6b7a90;margin-bottom:20px'>أدخل بريدك الإلكتروني المسجل في النظام لتسجيل الدخول</p>" +
-        (errMsg ? "<div class='err' style='margin-bottom:14px'>" + errMsg + "</div>" : "") +
+        (errMsg ? "<div class='err' style='margin-bottom:14px'>" + esc(errMsg) + "</div>" : "") +
         "<div id='step1'>" +
           "<div class='fld'><label>البريد الإلكتروني (Gmail)</label><input id='loginEmail' type='email' placeholder='example@gmail.com' dir='ltr'></div>" +
           "<button id='sendOtpBtn' onclick='handleSendOtp()'>إرسال رمز التحقق</button>" +
         "</div>" +
         "<div id='step2' style='display:none;margin-top:16px'>" +
-          "<div class='fld'><label>رمز التحقق (تم إرساله إلى بريدك)</label><input id='loginOtp' type='text' inputmode='numeric' placeholder='******' style='text-align:center;letter-spacing:6px;font-size:22px'></div>" +
+          "<div class='fld'><label>رمز التحقق (المكون من 6 أرقام)</label><input id='loginOtp' type='text' inputmode='numeric' placeholder='******' style='text-align:center;letter-spacing:6px;font-size:22px'></div>" +
           "<button id='verifyOtpBtn' onclick='handleVerifyOtp()'>تأكيد ودخول</button>" +
           "<div style='margin-top:12px'><a href='javascript:void(0)' onclick='resetLogin()' style='font-size:13px;color:#2E75B6;text-decoration:none'>إعادة إرسال أو تغيير البريد</a></div>" +
         "</div>" +
@@ -125,11 +131,11 @@
 
     function handleSendOtp() {
       var email = document.getElementById("loginEmail").value.trim();
-      if (!email) { showMsg("يرجى كتابة البريد الإلكتروني أولاً", "#C00000"); return; }
+      if (!email) { showMsg("يرجى كتابة البريد أولاً", "#C00000"); return; }
       var btn = document.getElementById("sendOtpBtn");
       btn.disabled = true; btn.innerText = "جارٍ إرسال الرمز...";
       showMsg("", "");
-      
+
       apiCall({ action: "sendOtp", email: email })
         .then(function(res) {
           if (res.ok) {
@@ -141,7 +147,7 @@
             showMsg(res.msg, "#C00000");
           }
         })
-        .catch(function(e) {
+        .catch(function() {
           btn.disabled = false; btn.innerText = "إرسال رمز التحقق";
           showMsg("حدث خطأ في الاتصال، حاول مجدداً", "#C00000");
         });
@@ -153,7 +159,7 @@
       if (!otp) { showMsg("يرجى إدخال رمز التحقق", "#C00000"); return; }
       var btn = document.getElementById("verifyOtpBtn");
       btn.disabled = true; btn.innerText = "جارٍ التحقق...";
-      
+
       apiCall({ action: "verifyOtp", email: email, otp: otp })
         .then(function(res) {
           if (res.ok) {
@@ -164,7 +170,7 @@
             showMsg(res.msg, "#C00000");
           }
         })
-        .catch(function(e) {
+        .catch(function() {
           btn.disabled = false; btn.innerText = "تأكيد ودخول";
           showMsg("فشل التحقق، حاول مجدداً", "#C00000");
         });
@@ -227,13 +233,9 @@
     }
 
     function openDailyForm() {
-      if (APP_STATE.section == "مكتبات") {
-        openForm("dailyLibrary");
-      } else if (APP_STATE.section == "محو الأمية") {
-        openForm("dailyLiteracy");
-      } else {
-        openForm("daily");
-      }
+      if (APP_STATE.section == "مكتبات") openForm("dailyLibrary");
+      else if (APP_STATE.section == "محو الأمية") openForm("dailyLiteracy");
+      else openForm("daily");
     }
 
     function openForm(formKind, editData) {
@@ -242,7 +244,7 @@
       var badge = APP_STATE.section ? "<span class='badge'>القسم: " + esc(APP_STATE.section) + "</span>" : "";
       var f = "", title = "";
       var centers = APP_STATE.centers, circles = APP_STATE.circles;
-      
+
       if (formKind == "dailyLibrary") {
         title = "التعبئة اليومية - المكتبات";
         var v = editData || {};
@@ -271,6 +273,21 @@
           "<div class='fld'><label>ملاحظات</label><textarea data-f='notes' rows='2'>" + esc(v.notes || "") + "</textarea></div>" +
           (editData ? "<button id='btn' onclick='resendData(\"dailyLiteracy\"," + editData.row + "," + (editData.repRow||0) + ")'>إعادة الإرسال للتدقيق</button>"
                     : "<button id='btn' onclick='sendData(\"dailyLiteracy\")'>إرسال</button>") + "<div id='msg'></div>";
+      } else if (formKind == "daily") {
+        title = "التعبئة اليومية";
+        f = wshow +
+          "<div class='fld'><label>التاريخ</label><input data-f='date' type='date' value='" + fmtD(new Date()) + "'></div>" +
+          "<div class='fld'><label>المركز</label><select data-f='center'>" + optsHtml(centers, "") + "</select></div>" +
+          "<div class='fld'><label>القسم</label><select data-f='section'><option>مكتبات</option><option>محو الأمية</option></select></div>" +
+          "<div class='grp'><div class='t'>📖 المكتبة</div>" + numFHtml("عدد الكتب الموزعة", "books", 0) + numFHtml("مستفيدو المكتبة", "libraryBen", 0) + "</div>" +
+          "<div class='grp'><div class='t'>✏️ محو الأمية</div>" +
+          numFHtml("دروس الكادر", "staffLessons", 0) + numFHtml("دروس الطلاب", "studentLessons", 0) +
+          numFHtml("مستفيدو الكادر", "staffBen", 0) + numFHtml("مستفيدو الطلاب", "studentBen", 0) +
+          numFHtml("مدة الدرس بالدقائق", "duration", 0) +
+          "<div class='fld'><label>رقم الحلقة (إن وجد)</label><select data-f='circle'><option value=''></option>" + optsHtml(circles, "") + "</select></div></div>" +
+          "<div class='fld'><label>تقرير اليوم (شو اشتغلت ووين تحركت)</label><textarea data-f='report' rows='4'></textarea></div>" +
+          "<div class='fld'><label>ملاحظات</label><textarea data-f='notes' rows='2'></textarea></div>" +
+          "<button id='btn' onclick='sendData(\"daily\")'>إرسال</button><div id='msg'></div>";
       } else if (formKind == "activity") {
         title = "تسجيل نشاط ثقافي";
         var v = editData || {};
@@ -333,20 +350,24 @@
     function sendData(kind) {
       var b = document.getElementById("btn");
       b.disabled = true; b.innerText = "جارٍ الإرسال...";
+      showMsg("", "");
       var o = {};
       document.querySelectorAll("[data-f]").forEach(function(el){ o[el.dataset.f] = el.value; });
-      
+
       apiCall({ action: "submitForm", kind: kind, data: o, token: APP_STATE.token })
         .then(function(res) {
-          document.getElementById("msg").innerText = res.msg;
-          b.innerText = "تم بنجاح ✓";
-          document.querySelectorAll("input[type=number]").forEach(function(e){ e.value = 0; });
-          setTimeout(function(){ renderMenu(); }, 1800);
+          if (res && res.ok) {
+            showMsg(res.msg, "#117a37");
+            b.innerText = "تم بنجاح ✓";
+            document.querySelectorAll("input[type=number]").forEach(function(e){ e.value = 0; });
+            setTimeout(function(){ renderMenu(); }, 1800);
+          } else {
+            showMsg((res && res.msg) || "تعذر الحفظ", "#C00000");
+            b.disabled = false; b.innerText = "إرسال";
+          }
         })
-        .catch(function(e) {
-          var m = document.getElementById("msg");
-          m.innerText = "حدث خطأ: " + (e.message || "حاول مجدداً");
-          m.style.color = "#C00000";
+        .catch(function() {
+          showMsg("حدث خطأ في الاتصال، حاول مجدداً", "#C00000");
           b.disabled = false; b.innerText = "إرسال";
         });
     }
@@ -354,19 +375,23 @@
     function resendData(kind, row, repRow) {
       var b = document.getElementById("btn");
       b.disabled = true; b.innerText = "جارٍ الإرسال...";
+      showMsg("", "");
       var o = {};
       document.querySelectorAll("[data-f]").forEach(function(el){ o[el.dataset.f] = el.value; });
-      
+
       apiCall({ action: "resubmitForm", kind: kind, data: o, row: row, repRow: repRow, token: APP_STATE.token })
         .then(function(res) {
-          document.getElementById("msg").innerText = res.msg;
-          b.innerText = "تم بنجاح ✓";
-          setTimeout(function(){ location.reload(); }, 1500);
+          if (res && res.ok) {
+            showMsg(res.msg, "#117a37");
+            b.innerText = "تم بنجاح ✓";
+            setTimeout(function(){ location.reload(); }, 1500);
+          } else {
+            showMsg((res && res.msg) || "تعذر التعديل", "#C00000");
+            b.disabled = false; b.innerText = "إعادة الإرسال للتدقيق";
+          }
         })
-        .catch(function(e) {
-          var m = document.getElementById("msg");
-          m.innerText = "حدث خطأ: " + (e.message || "حاول مجدداً");
-          m.style.color = "#C00000";
+        .catch(function() {
+          showMsg("حدث خطأ في الاتصال، حاول مجدداً", "#C00000");
           b.disabled = false; b.innerText = "إعادة الإرسال للتدقيق";
         });
     }

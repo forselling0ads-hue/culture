@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>لوحة مؤشرات الأداء - القسم الثقافي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:Tajawal,Arial,sans-serif;background:#eef2f7;margin:0;color:#1f2a3d}
+    .bar{background:linear-gradient(135deg,#16294d,#1F3864 45%,#2E75B6);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .bar h1{font-size:20px;margin:0;font-weight:800}
+    .bar .up{font-size:12px;opacity:.88}
+    .wrap{max-width:460px;margin:24px auto 40px;padding:0 14px}
+    .wrap.wide{max-width:1150px;margin-top:16px}
+    .card{background:#fff;border-radius:18px;padding:24px 18px;box-shadow:0 8px 28px rgba(31,56,100,.12)}
+    input,select{width:100%;padding:12px;border:1.5px solid #d0d7e2;border-radius:10px;font-size:16px;font-family:inherit;background:#fbfcfe}
+    button{width:100%;padding:15px;background:linear-gradient(135deg,#1F3864,#2E75B6);color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:12px}
+    button:disabled{opacity:.6}
+    .err{color:#C00000;font-weight:700;font-size:14px;margin-top:12px;text-align:center}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .filters select,.filters input{flex:1;min-width:150px;padding:11px 12px;font-size:14px;font-weight:700;color:#1F3864;background:#fff}
+    .filters input{display:none} .filters input.on{display:block}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+    .kcard{background:#fff;border-radius:14px;padding:14px;box-shadow:0 3px 12px rgba(31,56,100,.08)}
+    .kcard .kt{font-size:13px;font-weight:800;color:#4a5a70;display:flex;align-items:center;gap:6px}
+    .kcard .kv{font-size:30px;font-weight:800;color:#1F3864;margin:4px 0 2px}
+    .kcard .ks{font-size:11px;color:#8a97a8}
+    .kcard canvas.spark{width:100%!important;height:34px!important}
+    .ring{position:relative;width:92px;height:92px;margin:4px auto}
+    .ring svg{transform:rotate(-90deg)}
+    .ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#2E75B6}
+    .alert{background:linear-gradient(135deg,#fff7ed,#fdeeda);border:1.5px solid #f2c48d;border-radius:14px;padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-weight:800;color:#9a4a00}
+    .alert .n{font-size:26px;color:#C05600}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+    .panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(31,56,100,.08)}
+    .panel h3{margin:0 0 10px;font-size:15px;font-weight:800;color:#1F3864}
+    .pcanvas{position:relative;height:300px}
+    .refresh-btn{width:auto;margin:0;padding:6px 14px;font-size:12px;background:rgba(255,255,255,.18);border-radius:8px;display:inline-block}
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <h1>📊 لوحة مؤشرات الأداء - القسم الثقافي</h1>
+    <div class="up" id="barMeta" style="display:none">
+      آخر تحديث: <span id="upd"></span> &nbsp;|&nbsp;
+      <button class="refresh-btn" onclick="reloadDash()">تحديث ↻</button>
+    </div>
+  </div>
+
+  <div class="wrap" id="mainWrap">
+    <div class="card" id="loginCard" style="text-align:center">
+      <div style="font-size:16px;font-weight:800;color:#1F3864;margin-bottom:6px">لوحة المؤشرات مخصصة للإدارة</div>
+      <div style="font-size:13px;color:#6b7a90;margin-bottom:16px">أدخل كلمة المرور الخاصة بالمؤشرات للمتابعة</div>
+      <input id="pinInput" type="password" placeholder="كلمة المرور" style="text-align:center;letter-spacing:4px;font-size:20px" onkeydown="if(event.key==='Enter')loginDash()">
+      <button id="loginBtn" onclick="loginDash()">دخول</button>
+      <div class="err" id="errMsg"></div>
+    </div>
+    <div id="dashBody" style="display:none"></div>
+  </div>
+
+  <script>
+    var API_URL = "https://script.google.com/macros/s/AKfycbwMxcuv_1qb9rUX2Ig2bmLzV6m2lv7i45EfinxP6YrirYeTqn3AjmH54KpFGbPFeQ6N/exec";
+    var CURRENT_PIN = "";
+    var charts = {};
+
+    function apiCall(payload) {
+      return fetch(API_URL, { method: "POST", body: JSON.stringify(payload) }).then(function(r){ return r.json(); });
+    }
+
+    function loginDash() {
+      var pin = document.getElementById("pinInput").value.trim();
+      var err = document.getElementById("errMsg");
+      if (!pin) { err.innerText = "يرجى إدخال كلمة المرور"; return; }
+      var btn = document.getElementById("loginBtn");
+      btn.disabled = true; btn.innerText = "جارٍ التحقق...";
+      err.innerText = "";
+
+      apiCall({ action: "getDashData", pin: pin })
+        .then(function(res) {
+          if (res && res.ok) {
+            CURRENT_PIN = pin;
+            document.getElementById("loginCard").style.display = "none";
+            document.getElementById("dashBody").style.display = "block";
+            document.getElementById("barMeta").style.display = "block";
+            document.getElementById("mainWrap").className = "wrap wide";
+            renderDashboard(res.data);
+          } else {
+            btn.disabled = false; btn.innerText = "دخول";
+            err.innerText = (res && res.msg) || "كلمة المرور غير صحيحة";
+          }
+        })
+        .catch(function() {
+          btn.disabled = false; btn.innerText = "دخول";
+          err.innerText = "تعذر الاتصال بالخادم";
+        });
+    }
+
+    function reloadDash() {
+      if (!CURRENT_PIN) return;
+      apiCall({ action: "getDashData", pin: CURRENT_PIN }).then(function(res) {
+        if (res && res.ok) renderDashboard(res.data);
+      });
+    }
+
+    function renderDashboard(DATA) {
+      var h = '<div class="filters">' +
+        '<select id="fPeriod"><option value="month">هذا الشهر</option><option value="last">الشهر الماضي</option><option value="year">السنة الماضية</option><option value="custom">تاريخ مخصص</option></select>' +
+        '<input id="fFrom" type="date"><input id="fTo" type="date">' +
+        '<select id="fCenter"><option value="">كل المراكز</option></select>' +
+        '<select id="fSection"><option value="">كل الأقسام</option><option>مكتبات</option><option>محو الأمية</option></select>' +
+        '</div>' +
+        '<div id="rangeLine" style="font-size:12px;color:#5a6a80;margin:-8px 0 14px;font-weight:700"></div>' +
+        '<div class="alert"><span class="n" id="kPend">0</span><span>سجل بانتظار تدقيق رئيس القسم (كل الفترات)</span></div>' +
+        '<div class="cards">' +
+        '<div class="kcard"><div class="kt">📖 كتب موزعة</div><div class="kv" id="kBooks">0</div><div style="height:34px"><canvas class="spark" id="sBooks"></canvas></div></div>' +
+        '<div class="kcard"><div class="kt">✏️ دروس محو الأمية</div><div class="kv" id="kLessons">0</div><div class="ks" id="kCircles"></div><div style="height:34px"><canvas class="spark" id="sLessons"></canvas></div></div>' +
+        '<div class="kcard"><div class="kt">👥 إجمالي المستفيدين</div><div class="kv" id="kBen">0</div><div style="height:34px"><canvas class="spark" id="sBen"></canvas></div></div>' +
+        '<div class="kcard"><div class="kt">🎤 الأنشطة والفعاليات</div><div class="kv" id="kActs">0</div><div class="ks" id="kPart"></div><div style="height:34px"><canvas class="spark" id="sActs"></canvas></div></div>' +
+        '<div class="kcard" style="text-align:center"><div class="kt" style="justify-content:center">نسبة نجاح الحلقات</div><div class="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="40" stroke="#e6edf5" stroke-width="10" fill="none"/><circle id="ringArc" cx="46" cy="46" r="40" stroke="#2E75B6" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg><div class="rv" id="kPass">0%</div></div></div>' +
+        '</div>' +
+        '<div class="grid">' +
+        '<div class="panel"><h3>تطور المستفيدين والدروس يومياً</h3><div class="pcanvas"><canvas id="chTrend"></canvas></div></div>' +
+        '<div class="panel"><h3>توزيع المستفيدين حسب المركز</h3><div class="pcanvas" dir="ltr"><canvas id="chDonut"></canvas></div></div>' +
+        '</div>';
+
+      document.getElementById("dashBody").innerHTML = h;
+
+      function dk(d){ var x=new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); }
+      function range(){
+        var p=document.getElementById("fPeriod").value, t=new Date(), a, b;
+        if(p=="month"){ a=new Date(t.getFullYear(),t.getMonth(),1); b=new Date(t.getFullYear(),t.getMonth()+1,0); }
+        else if(p=="last"){ a=new Date(t.getFullYear(),t.getMonth()-1,1); b=new Date(t.getFullYear(),t.getMonth(),0); }
+        else if(p=="year"){ a=new Date(t.getFullYear()-1,0,1); b=new Date(t.getFullYear()-1,11,31); }
+        else{ a=new Date(document.getElementById("fFrom").value||t); b=new Date(document.getElementById("fTo").value||t); }
+        return [dk(a),dk(b)];
+      }
+      function fmt(n){ return n.toLocaleString("en-US"); }
+      function spark(id,vals,color){
+        if(charts[id]) charts[id].destroy();
+        charts[id]=new Chart(document.getElementById(id),{
+          type:"line",
+          data:{labels:vals.map(function(_,i){return i;}),datasets:[{data:vals,borderColor:color,backgroundColor:color+"22",fill:true,tension:.4,pointRadius:0,borderWidth:2}]},
+          options:{plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}},maintainAspectRatio:false,animation:false}
+        });
+      }
+      function render(){
+        var r=range(), a=r[0], b=r[1], cen=document.getElementById("fCenter").value, sec=document.getElementById("fSection").value;
+        document.getElementById("rangeLine").innerText="البيانات المعروضة من "+a+" إلى "+b;
+        var days={}; for(var d=new Date(a);dk(d)<=b;d.setDate(d.getDate()+1)) days[dk(d)]={books:0,lessons:0,ben:0,acts:0};
+        var tb=0, tl=0, tbn=0, ta=0, tp=0, byC={};
+        DATA.rows.forEach(function(x){
+          var k=dk(x.d); if(k<a||k>b) return; if(cen&&x.c!=cen) return; if(sec&&x.s!=sec) return;
+          tb+=x.books; tl+=x.sl; tbn+=x.ben; byC[x.c]=(byC[x.c]||0)+x.ben;
+          if(days[k]){ days[k].books+=x.books; days[k].lessons+=x.sl; days[k].ben+=x.ben; }
+        });
+        DATA.acts.forEach(function(x){
+          var k=dk(x.d); if(k<a||k>b) return; if(cen&&x.c!=cen) return; ta++; tp+=x.p;
+          if(days[k]) days[k].acts++;
+        });
+        document.getElementById("kBooks").innerText=fmt(tb);
+        document.getElementById("kLessons").innerText=fmt(tl);
+        document.getElementById("kBen").innerText=fmt(tbn);
+        document.getElementById("kActs").innerText=fmt(ta);
+        document.getElementById("kPart").innerText=fmt(tp)+" مشاركاً";
+        document.getElementById("kCircles").innerText=DATA.circles.open+" حلقة مفتوحة حالياً";
+        document.getElementById("kPend").innerText=fmt(DATA.pending);
+        var pass=Math.round(DATA.circles.pass*100);
+        document.getElementById("kPass").innerText=pass+"%";
+        document.getElementById("ringArc").setAttribute("stroke-dashoffset",251.3*(1-DATA.circles.pass));
+        var ks=Object.keys(days);
+        var ksd=ks.map(function(k){var p=k.split("-");return p[2]+"/"+p[1];}),
+            bs=ks.map(function(k){return days[k].books;}),
+            ls=ks.map(function(k){return days[k].lessons;}),
+            bn=ks.map(function(k){return days[k].ben;}),
+            ac=ks.map(function(k){return days[k].acts;});
+        spark("sBooks",bs,"#2E75B6"); spark("sLessons",ls,"#27ae60"); spark("sBen",bn,"#8e44ad"); spark("sActs",ac,"#e67e22");
+        if(charts.t) charts.t.destroy();
+        charts.t=new Chart(document.getElementById("chTrend"),{
+          data:{labels:ksd,datasets:[{type:"bar",label:"المستفيدون",data:bn,backgroundColor:"#2E75B6",borderRadius:4},{type:"line",label:"الدروس",data:ls,borderColor:"#F2A93B",backgroundColor:"#F2A93B",tension:.35,pointRadius:2}]},
+          options:{plugins:{legend:{labels:{font:{family:"Tajawal"}}}},scales:{x:{ticks:{maxTicksLimit:10,font:{family:"Tajawal"}}},y:{beginAtZero:true}},maintainAspectRatio:false}
+        });
+        var cl=Object.keys(byC), cv=cl.map(function(k){return byC[k];});
+        if(charts.d) charts.d.destroy();
+        charts.d=new Chart(document.getElementById("chDonut"),{
+          type:"doughnut",
+          data:{labels:cl,datasets:[{data:cv,backgroundColor:["#1F3864","#2E75B6","#7FB3E0","#F2A93B","#9aa7b8","#5D8AA8","#C0504D","#4F81BD","#9BBB59","#8064A2"]}]},
+          options:{animation:false,cutout:"62%",plugins:{legend:{position:"bottom",labels:{font:{family:"Tajawal",size:12},boxWidth:14}}},maintainAspectRatio:false}
+        });
+      }
+      document.getElementById("fPeriod").onchange=function(){
+        var c=this.value=="custom";
+        document.getElementById("fFrom").className=c?"on":"";
+        document.getElementById("fTo").className=c?"on":"";
+        render();
+      };
+      document.getElementById("fCenter").onchange=render;
+      document.getElementById("fSection").onchange=render;
+      document.getElementById("fFrom").onchange=render;
+      document.getElementById("fTo").onchange=render;
+      DATA.centers.forEach(function(c){
+        var o=document.createElement("option"); o.text=c; document.getElementById("fCenter").appendChild(o);
+      });
+      document.getElementById("upd").innerText=new Date(DATA.updated).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric"});
+      render();
+    }
+  </script>
+</body>
+</html>
